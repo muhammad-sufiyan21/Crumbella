@@ -75,7 +75,7 @@
     cursor:pointer!important;
   }
 
-  /* Product multi-select list + Deals + Other custom option */
+  /* Product multi-select list — FULL NAMES visible without cutting */
   .prod-picker-head{
     display:flex;
     align-items:center;
@@ -96,8 +96,8 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:8px;
-    padding:10px 12px;
+    gap:10px;
+    padding:11px 13px;
     border:1.5px solid rgba(62,29,18,.16);
     border-radius:14px;
     background:#fffdf9;
@@ -106,18 +106,28 @@
   .prod-check-label{
     display:flex;
     align-items:center;
-    gap:8px;
+    flex-wrap:wrap;
+    gap:6px 8px;
     margin:0;
     cursor:pointer;
-    font-size:.88rem;
+    font-size:.9rem;
     font-weight:500;
     flex:1 1 auto;
     min-width:0;
   }
+  .prod-check-label input[type="checkbox"]{
+    width:17px;
+    height:17px;
+    accent-color:var(--choc);
+    flex-shrink:0;
+    cursor:pointer;
+  }
   .prod-name{
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
+    white-space:normal;
+    overflow:visible;
+    text-overflow:clip;
+    line-height:1.25;
+    word-break:break-word;
   }
   .prod-price-tag{
     font-size:.76rem;
@@ -159,6 +169,8 @@
     font-weight:600;
     font-size:.88rem;
   }
+
+  /* Deals & Sample cards */
   .deals-box{
     border:1.5px solid rgba(62,29,18,.18);
     border-radius:16px;
@@ -204,6 +216,8 @@
     padding:6px 14px!important;
     font-size:.8rem!important;
   }
+
+  /* Other custom box */
   .other-box{
     border:1.5px dashed rgba(62,29,18,.28);
     border-radius:16px;
@@ -235,6 +249,16 @@
     margin-bottom:8px;
   }
 
+  /* Fix sidebar list overflow so text never clips */
+  .side .co-card li,
+  .side .co-card a{
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+
+  @media(max-width:960px){
+    .prod-list,.deals-grid{grid-template-columns:1fr}
+  }
   @media(max-width:820px){
     .back-bar-top{display:none}
     .back-bar-bottom{display:flex}
@@ -243,7 +267,6 @@
       padding:18px 0!important;
     }
     .sc-track{min-height:320px}
-    .prod-list,.deals-grid{grid-template-columns:1fr}
     .soc{
       flex-wrap:nowrap!important;
       gap:8px!important;
