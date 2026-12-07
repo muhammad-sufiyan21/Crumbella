@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crumbella | A Little Piece of Sweetness</title>
+<meta name="description" content="Crumbella is a home bakery in Karachi making sugar cookies, chocolate dip sauce, cakes, donuts, brownies, cupcakes, sweet rolls, bbq samosa, spring roll, wontons, chicken cheese balls, chicken bread, chicken kabab and chili oil to order.">
+<meta name="keywords" content="Crumbella, home bakery, Karachi, sugar cookies, chocolate dip sauce, cakes, donuts, brownies, cupcakes, sweet rolls, bbq samosa, spring roll, wontons, chicken cheese balls, chicken bread, chicken kabab, chili oil">
+<meta property="og:title" content="Crumbella | A Little Piece of Sweetness">
+<meta property="og:description" content="Freshly made to order in Karachi. Customization available.">
+<meta property="og:image" content="logo.webp">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+<style>
+  html{scroll-behavior:auto!important}
+  #orderPageView[hidden],#homePageView[hidden]{display:none}
+
+  /* Pure fade animation without any vertical slide */
+  .view-fade{
+    opacity:1;
+    transform:none!important;
+    transition:opacity .24s ease;
+  }
+  .view-fade.is-fading{
+    opacity:0;
+    transform:none!important;
+  }
+
+  /* Prevent top/bottom arch cut-out in showcase while keeping horizontal clipping clean */
+  .showcase{
+    overflow-x:clip!important;
+    overflow-y:visible!important;
+    padding:24px 0!important;
+    height:auto!important;
+    min-height:420px;
+  }
+  .sc-track{
+    min-height:370px;
+  }
+  .rowhead{
+    position:relative;
+    z-index:30;
+    margin-bottom:14px!important;
+  }
+
+  /* Desktop back bar at top; on mobile move to bottom */
+  .back-bar-top{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    margin-bottom:14px;
+  }
+  .back-bar-bottom{
+    display:none;
+    margin-top:20px;
+    justify-content:center;
+  }
+
+  /* Prevent unwanted vertical stretch/gap in checkout grid */
+  .co-grid{
+    align-items:start!important;
+  }
+  #mainCol{
+    align-self:start!important;
+  }
+  #placeBtn:disabled,
+  #placeBtn[disabled]{
+    opacity:1!important;
+    background:var(--choc)!important;
+    color:var(--cream)!important;
+    cursor:pointer!important;
+  }
+
+  /* Product multi-select list + Deals + Other custom option */
+  .prod-picker-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .prod-picker-head h3{font-size:1.35rem;color:var(--choc)}
+  .prod-picker-head span{font-size:.86rem;opacity:.75}
+  .prod-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .prod-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:10px 12px;
+    border:1.5px solid rgba(62,29,18,.16);
+    border-radius:14px;
+    background:#fffdf9;
+    min-width:0;
+  }
+  .prod-check-label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0;
+    cursor:pointer;
+    font-size:.88rem;
+    font-weight:500;
+    flex:1 1 auto;
+    min-width:0;
+  }
+  .prod-name{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .prod-price-tag{
+    font-size:.76rem;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:999px;
+    background:var(--blush2);
+    color:var(--choc);
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .prod-price-tag.hot{
+    background:var(--spice2);
+    color:var(--spice);
+  }
+  .prod-qty-box{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    flex-shrink:0;
+  }
+  .prod-qty-box button{
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    border:1.5px solid var(--choc);
+    background:var(--choc);
+    color:var(--cream);
+    font-size:.92rem;
+    line-height:1;
+    cursor:pointer;
+    display:inline-grid;
+    place-items:center;
+    padding:0;
+  }
+  .prod-qty-box span{
+    min-width:18px;
+    text-align:center;
+    font-weight:600;
+    font-size:.88rem;
+  }
+  .deals-box{
+    border:1.5px solid rgba(62,29,18,.18);
+    border-radius:16px;
+    padding:14px;
+    background:#fffaf4;
+    margin-bottom:16px;
+  }
+  .deals-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-top:8px;
+  }
+  .deal-card{
+    border:1px solid rgba(62,29,18,.16);
+    border-radius:12px;
+    padding:10px 12px;
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .deal-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    font-weight:600;
+    font-size:.92rem;
+  }
+  .deal-price{
+    color:var(--rose);
+    white-space:nowrap;
+  }
+  .deal-items{
+    font-size:.78rem;
+    line-height:1.4;
+    opacity:.82;
+  }
+  .deal-add-btn{
+    align-self:flex-start;
+    padding:6px 14px!important;
+    font-size:.8rem!important;
+  }
+  .other-box{
+    border:1.5px dashed rgba(62,29,18,.28);
+    border-radius:16px;
+    padding:14px;
+    background:#fffaf4;
+    margin-bottom:18px;
+  }
+  .other-box label{
+    margin-bottom:6px;
+    color:var(--choc);
+  }
+  .other-row{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .other-row input{
+    flex:1 1 200px;
+  }
+  .selected-summary{
+    background:var(--cream);
+    border:1.5px solid rgba(62,29,18,.18);
+    border-radius:16px;
+    padding:14px 16px;
+  }
+  .selected-summary h3{
+    font-size:1.3rem;
+    margin-bottom:8px;
+  }
+
+  @media(max-width:820px){
+    .back-bar-top{display:none}
+    .back-bar-bottom{display:flex}
+    .showcase{
+      min-height:360px;
+      padding:18px 0!important;
+    }
+    .sc-track{min-height:320px}
+    .prod-list,.deals-grid{grid-template-columns:1fr}
+    .soc{
+      flex-wrap:nowrap!important;
+      gap:8px!important;
+      justify-content:center!important;
+    }
+    .soc a{
+      padding:9px 12px!important;
+      font-size:.82rem!important;
+      white-space:nowrap;
+    }
+  }
+</style>
+</head>
+<body>
+<header id="hd">
+ <div class="wrap"><nav aria-label="Main">
+  <a class="brand" href="#home" data-nav="home">Crumbella</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <ul id="menu">
+   <li><a href="#home" data-nav="home">Home</a></li>
+   <li><a href="#creations" data-nav="home" data-target="#creations">Creations</a></li>
+   <li><a href="#order" data-nav="home" data-target="#order">How to Order</a></li>
+   <li><a href="#about" data-nav="home" data-target="#about">About Us</a></li>
+   <li><a href="#contact" data-nav="home" data-target="#contact">Contact Us</a></li>
+   <li><button class="btn" id="openOrderNav" type="button">Order Now <span class="cart-count" data-n="0">0</span></button></li>
+  </ul>
+ </nav></div>
+</header>
+
+<main>
+<!-- HOME VIEW -->
+<div id="homePageView" class="view-fade">
+<section class="hero" id="home" style="padding-top:110px">
+ <div class="wrap">
+  <div class="in">
+   <h1>Crumbella <em>a little piece of sweetness</em></h1>
+   <p class="lead">Sweet treats and savoury bites, made fresh to order and shaped around your moment.</p>
+   <div class="cta">
+    <a class="btn" href="#creations">Explore Our Products</a>
+    <button class="btn line" id="openOrderHero" type="button">Order Now</button>
+   </div>
+   <div class="facts"><span>Sweet &amp; savoury</span><span>Delivery in Karachi</span><span>Designed your way</span></div>
+  </div>
+  <div class="stage" id="stage">
+   <span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><span class="orb d"></span><span class="orb e"></span>
+   <div class="arch card"><img src="hero.jpg" alt="Crumbella baker in a pink chef hat in a bakery with cakes and cupcakes" fetchpriority="high"></div>
+   <img class="badge" src="logo.webp" alt="Crumbella badge">
+  </div>
+ </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="creations">
+ <div class="wrap">
+  <div class="head rv">
+   <div><h2>Our <span class="script">Creations</span></h2></div>
+  </div>
+
+  <!-- 1. Sweet Treats Showcase (7 Items) -->
+  <div class="cat-block" id="sweetBlock">
+   <h3 class="rowhead sweet">Sweet <span class="script">Treats</span></h3>
+   <div class="showcase" data-cat="sweet">
+    <div class="sc-glow"></div>
+    <span class="sc-float f1" aria-hidden="true">♥</span>
+    <span class="sc-float f2" aria-hidden="true">✦</span>
+    <span class="sc-float f3" aria-hidden="true">♥</span>
+    <div class="sc-track"></div>
+   </div>
+   <div class="sc-caption">
+    <span class="sc-badge">Sweet Treat · PKR 650</span>
+    <h3 class="sc-title">Sugar Cookies</h3>
+    <p class="sc-desc">Soft, sweet sugar cookies freshly baked for gifting and sharing (6 pcs — PKR 650).</p>
+    <div class="sc-actions">
+     <button class="btn line sc-details" type="button">View Details</button>
+     <button class="btn sc-order" type="button">Add Item · PKR 650</button>
+    </div>
+   </div>
+   <div class="arrows">
+    <button class="nav-arrow sc-prev" type="button" aria-label="Previous Sweet Treat">←</button>
+    <div class="sc-dots"></div>
+    <button class="nav-arrow sc-next" type="button" aria-label="Next Sweet Treat">→</button>
+   </div>
+  </div>
+
+  <!-- 2. Spicy & Savoury Showcase (7 Items) -->
+  <div class="cat-block" id="savouryBlock">
+   <h3 class="rowhead hot">Spicy <span class="script">&amp; Savoury</span></h3>
+   <div class="showcase spicy" data-cat="savoury">
+    <div class="sc-glow"></div>
+    <span class="sc-float f1" aria-hidden="true">✦</span>
+    <span class="sc-float f2" aria-hidden="true">♥</span>
+    <span class="sc-float f3" aria-hidden="true">✦</span>
+    <div class="sc-track"></div>
+   </div>
+   <div class="sc-caption spicy">
+    <span class="sc-badge">Spicy &amp; Savoury · PKR 750</span>
+    <h3 class="sc-title">BBQ Samosa</h3>
+    <p class="sc-desc">Crisp, golden BBQ samosas packed with smoky flavour (6 pcs — PKR 750 | 12 pcs — PKR 1,500).</p>
+    <div class="sc-actions">
+     <button class="btn line sc-details" type="button">View Details</button>
+     <button class="btn sc-order" type="button">Add Item · PKR 750</button>
+    </div>
+   </div>
+   <div class="arrows spicy">
+    <button class="nav-arrow sc-prev" type="button" aria-label="Previous Savoury Item">←</button>
+    <div class="sc-dots"></div>
+    <button class="nav-arrow sc-next" type="button" aria-label="Next Savoury Item">→</button>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="dark" id="custom" style="position:relative;padding-top:130px">
+ <i class="drip" style="background:var(--cream)"></i>
+ <div class="wrap rv">
+  <h2>Something else <em>in mind?</em></h2>
+  <p>Tell us the flavour, the theme or the occasion. If we can bake it, we will make it for you.</p>
+  <button class="btn light" id="idea" type="button">Tell us your idea</button>
+ </div>
+</section>
+
+<section id="order">
+ <div class="wrap">
+  <div class="head rv" style="justify-content:center;text-align:center"><h2>How to <span class="script">Order</span></h2></div>
+  <ol class="steps rv">
+   <li><h3>Choose</h3><p>Pick items, deals, or enter Other.</p></li>
+   <li><h3>Checkout</h3><p>Enter your Karachi delivery details.</p></li>
+   <li><h3>Confirm</h3><p>We talk details and confirm the price.</p></li>
+   <li><h3>Fresh prep</h3><p>Your order is prepared fresh to order.</p></li>
+   <li><h3>Enjoy</h3><p>Your treat is delivered in Karachi.</p></li>
+  </ol>
+  <div class="rules rv"><span>Made fresh for you</span><span>Book in advance</span><span>Designed your way</span></div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div class="arch rv"><img class="poster" src="poster.jpg" alt="Crumbella sugar cookies, cakes, brownies, donuts, samosas and rolls" loading="lazy"></div>
+  <div class="rv">
+   <h2>Made at home, <span class="script">made with love</span></h2>
+   <p>Crumbella is a home bakery in Karachi. We do not sell ready-made stock: every order is made fresh after you place it, so it can be shaped around your taste and your occasion.</p>
+   <p>From sugar cookies, cakes, brownies and donuts to BBQ samosas, spring rolls, wontons, chicken cheese balls, chicken bread, chicken kababs and chili oil, if it is made with care, it belongs in our kitchen. Our motto says it all: cooked, ate and left no crumbs.</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="head rv" style="justify-content:center;text-align:center"><h2>Ready to <span class="script">order?</span></h2></div>
+  <div class="info rv" style="text-align:center;max-width:620px;margin:0 auto">
+   <p>Select as many products or deals as you want or add Other items on the order page. We deliver in Karachi only.</p>
+   <div class="contact-cta" style="justify-content:center"><button class="btn" id="openOrderContact" type="button">Order Now</button></div>
+   <p style="margin-top:26px">Phone: <a href="tel:03317003508">0331-7003508</a><br>Email: <a href="mailto:khatijadj7@gmail.com">khatijadj7@gmail.com</a></p>
+   <div class="soc" style="justify-content:center">
+    <a href="https://www.instagram.com/dj_crumbella/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/share/1KT4aJKhJt/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.youtube.com/@DJ_stirsup" target="_blank" rel="noopener">YouTube</a>
+   </div>
+  </div>
+ </div>
+</section>
+</div>
+
+<!-- ORDER PAGE VIEW -->
+<section id="orderPageView" class="page view-fade" style="padding-top:96px" hidden>
+ <div class="wrap">
+  <div class="back-bar-top">
+   <button class="btn line back-trigger" type="button">← Back</button>
+  </div>
+
+  <div class="co-title">
+   <h1>Order <span class="script">Now</span></h1>
+   <p>Select one or more items or deals from our menu, or choose Other to request what you want.</p>
+  </div>
+
+  <div class="co-grid">
+   <div id="mainCol">
+    <div class="co-card">
+     <h2><span class="sn">1</span>Select products &amp; deals</h2>
+     <div class="prod-picker-head">
+      <h3>All Crumbella Items</h3>
+      <span>Prices in PKR · Set quantity</span>
+     </div>
+
+     <div class="prod-list" id="allProductsList"></div>
+
+     <div class="deals-box">
+      <div class="prod-picker-head" style="margin-bottom:4px">
+       <h3>Deals &amp; Sample Boxes</h3>
+       <span>Quick-add bundle</span>
+      </div>
+      <div class="deals-grid" id="dealsList"></div>
+     </div>
+
+     <div class="other-box" id="custom">
+      <label for="customName">Other — What do you want us to make?</label>
+      <div class="other-row">
+       <input id="customName" maxlength="80" placeholder="Type any custom item (e.g. Tres Leches, Lasagna, Bento Cake...)">
+       <button class="btn" id="customAdd" type="button">Add Other Item</button>
+      </div>
+     </div>
+
+     <div class="selected-summary">
+      <h3>Selected Items</h3>
+      <div id="cartList"></div>
+     </div>
+    </div>
+
+    <form id="checkoutForm" class="co-card" novalidate>
+     <h2><span class="sn">2</span>Your details &amp; delivery</h2>
+     <div class="fgrid">
+      <div><label for="n">Customer Name</label><input id="n" autocomplete="name"></div>
+      <div class="f2">
+       <div><label for="ph">WhatsApp Number</label><div class="ig pre"><span>+92</span><input id="ph" type="tel" inputmode="numeric" maxlength="11" placeholder="3XXXXXXXXX" autocomplete="tel-national"></div></div>
+       <div><label for="em">Email Address</label><div class="ig suf"><input id="em" inputmode="email" autocapitalize="none" autocomplete="off" placeholder="yourname"><span>@gmail.com</span></div></div>
+      </div>
+      <div class="f2">
+       <div><label for="city">City</label><input id="city" value="Karachi" readonly></div>
+       <div><label for="area">Area</label><input id="area" placeholder="e.g. Clifton, Gulshan, PECHS"></div>
+      </div>
+      <div><label for="ad">Complete Address</label><textarea id="ad" rows="3" placeholder="House/Flat #, Street/Block, nearby landmark"></textarea></div>
+      <div><label for="dd">Preferred Delivery Date <small>(optional, at least 1 day from today)</small></label><input id="dd" type="date"></div>
+      <div><label for="cu">Customization Details <small>(optional)</small></label><textarea id="cu" rows="3" placeholder="Flavour, theme, message, spice level..."></textarea></div>
+      <label class="agree"><input id="karachi" type="checkbox"> <span>I confirm that my delivery address is in Karachi.</span></label>
+     </div>
+     <button class="btn" id="placeBtn" type="submit" style="width:100%;margin-top:16px">Confirm My Order</button>
+     <p class="help err" id="st" role="status"></p>
+    </form>
+
+    <div class="co-card success" id="success" hidden>
+     <h2>Thank <span class="script">you!</span></h2>
+     <div class="oid" id="oid"></div>
+     <p id="sumTxt"></p>
+     <p style="margin-top:12px">We have received your order and will contact you soon to confirm details and price.</p>
+     <button class="btn" id="doneOrderBtn" type="button">Back</button>
+    </div>
+
+    <div class="back-bar-bottom">
+     <button class="btn line back-trigger" type="button">← Back</button>
+    </div>
+   </div>
+
+   <aside class="side">
+    <div class="co-card">
+     <h2>Get in <span class="script">touch</span></h2>
+     <ul>
+      <li><b>Phone</b><a href="tel:03317003508">0331-7003508</a></li>
+      <li><b>Email</b><a href="mailto:khatijadj7@gmail.com">khatijadj7@gmail.com</a></li>
+     </ul>
+     <div class="soc">
+      <a href="https://www.instagram.com/dj_crumbella/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/share/1KT4aJKhJt/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.youtube.com/@DJ_stirsup" target="_blank" rel="noopener">YouTube</a>
+     </div>
+    </div>
+    <div class="co-card">
+     <h2>How it works</h2>
+     <ul>
+      <li><b>1. Confirm</b>We review your selected items and confirm the price with you.</li>
+      <li><b>2. Fresh prep</b>Everything is baked and cooked fresh after you order.</li>
+      <li><b>3. Delivery</b>Delivered to your address.</li>
+     </ul>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <a class="brand" href="#home" data-nav="home">Crumbella</a>
+ <p>A Little Piece of Sweetness</p>
+ <p>© <span id="yr"></span> Crumbella. All rights reserved.</p>
+</footer>
+
+<!-- Product Details Modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="box">
+  <button class="x" id="close" aria-label="Close">×</button>
+  <img id="mi" alt="">
+  <div><h3 id="mt"></h3><p id="md"></p><p class="note" id="mn"></p><button class="btn" id="mw" type="button">Add Item</button></div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+ var ORDER_WEBHOOK="https://crumbella.app.n8n.cloud/webhook/crumbella-order";
+ var CART_KEY="crumbella_cart_v1";
+
+ function $(s){return document.querySelector(s)}
+ function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+ function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function fmtPkr(n){return "PKR "+Number(n||0).toLocaleString("en-PK")}
+
+ var P=[
+  {n:"Sugar Cookies",c:"sweet",price:650,img:"cookies.jpg",d:"Soft, sweet sugar cookies freshly baked for gifting and sharing (6 pcs — PKR 650).",note:"6 Sugar Cookies for PKR 650. Batch size, sweet finish and final pricing are confirmed after you submit your order."},
+  {n:"Chocolate Dip Sauce",c:"sweet",price:180,img:"dessert-cups.jpg",d:"Rich, velvety chocolate dip sauce made to pair with treats and snacks (PKR 180).",note:"Chocolate Dip Sauce at PKR 180. Portion/jar count and final pricing are confirmed after ordering."},
+  {n:"Cakes",c:"sweet",price:2500,img:"cake.jpg",d:"Celebration cakes made fresh for birthdays and special moments (Mini / Custom Cake from PKR 2,500).",note:"Mini / Custom Cake starts at PKR 2,500. Custom flavours, sizes and final pricing are confirmed once placed."},
+  {n:"Donuts",c:"sweet",price:800,img:"donuts.jpg",d:"Soft, freshly glazed donuts made to order (4 Donuts — PKR 800).",note:"4 Donuts for PKR 800. Glaze/topping choice, box count and pricing are confirmed once placed."},
+  {n:"Brownies",c:"sweet",price:900,img:"brownie.jpg",d:"Rich, fudgy chocolate brownies (4 Brownies — PKR 900).",note:"4 Brownies for PKR 900. Box size, toppings and final pricing are confirmed once your order comes in."},
+  {n:"Cupcakes",c:"sweet",price:1500,img:"cupcakes.jpg",d:"Soft cupcakes with buttercream swirls and sweet toppings (6 Cupcakes — PKR 1,500).",note:"6 Cupcakes for PKR 1,500. Frosting styles and custom counts are confirmed after booking."},
+  {n:"Sweet Rolls",c:"sweet",price:850,img:"cinnamon.jpg",d:"Soft rolls with a sweet glaze (4 Sweet Rolls — PKR 850).",note:"4 Sweet Rolls for PKR 850. Glaze details, quantity and final pricing are confirmed after booking."},
+  {n:"BBQ Samosa",c:"savoury",spicy:true,price:750,img:"samosas.jpg",d:"Crisp, golden BBQ samosas packed with smoky flavour (6 pcs — PKR 750 | 12 pcs — PKR 1,500).",note:"6 BBQ Samosa for PKR 750 or 12 BBQ Samosa for PKR 1,500. Spice level is confirmed after booking."},
+  {n:"Spring Roll",c:"savoury",spicy:true,price:750,img:"spring-rolls.jpg",d:"Crispy spring rolls, made fresh and great for sharing (6 pcs — PKR 750 | 12 pcs — PKR 1,450).",note:"6 Spring Roll for PKR 750 or 12 Spring Roll for PKR 1,450. Spice preference is confirmed after ordering."},
+  {n:"Wontons",c:"savoury",spicy:true,price:900,img:"wontons.jpg",d:"Little savoury wonton parcels, made fresh and full of flavour (12 Wontons — PKR 900).",note:"12 Wontons for PKR 900. Batch count and spice preference are confirmed after you place your order."},
+  {n:"Chicken Cheese Balls",c:"savoury",spicy:true,price:1400,img:"cheese-balls.jpg",d:"Crunchy golden chicken cheese balls with a soft, cheesy centre (8 pcs — PKR 1,400).",note:"8 Chicken Cheese Balls for PKR 1,400. Heat level and custom counts are confirmed once your order comes in."},
+  {n:"Chicken Bread",c:"savoury",spicy:true,price:1400,img:"chicken-bread.jpg",d:"Soft sesame-topped chicken bread, baked fresh with a savoury filling (1 Chicken Bread — PKR 1,400).",note:"1 Chicken Bread for PKR 1,400. Spice level and final pricing are confirmed after you place your order."},
+  {n:"Chicken Kabab",c:"savoury",spicy:true,price:1100,img:"chicken-kabab.jpg",d:"Freshly made chicken kababs for snacks, meals and freezing (6 pcs — PKR 1,100 | 12 pcs — PKR 2,100).",note:"6 Chicken Kabab for PKR 1,100 or 12 Chicken Kabab for PKR 2,100. Spice level is confirmed after ordering."},
+  {n:"Chili Oil",c:"savoury",spicy:true,price:650,img:"chili-oil.jpg",d:"Aromatic homemade chili oil (200gm) to add bold heat to savoury dishes (PKR 650).",note:"Chili Oil (200gm) at PKR 650. Jar count and heat preference are confirmed once your order is placed."}
+ ];
+
+ var DEALS=[
+  {name:"DEAL: 1",price:4600,itemsText:"12 wontons, 6 bbq samosa, 6 spring roll, 6 chicken cheese ball, 4 donuts, 4 brownies"},
+  {name:"DEAL: 2",price:7200,itemsText:"12 wontons, 12 bbq samosa, 6 spring roll, mini/custom cake, 6 cupcakes, 4 sweet rolls"},
+  {name:"DEAL: 3",price:4250,itemsText:"12 wontons, 1 chicken bread, 6 spring roll, 6 chicken cheese ball, chili oil (200gm)"},
+  {name:"DEAL: 4",price:3550,itemsText:"6 chicken kabab, 6 sugar cookies, chili oil (200gm), 1 chicken bread, chocolate dip sauce"},
+  {name:"SAMPLE",price:1650,itemsText:"2 wonton, 2 bbq samosa, 2 spring roll, 2 chicken cheese ball, 1 chili oil, 2 sugar cookies"}
+ ];
+
+ function lookupPrice(name){
+  var low=String(name||"").trim().toLowerCase();
+  var pItem=P.find(function(x){return x.n.toLowerCase()===low});
+  if(pItem)return pItem.price;
+  var dItem=DEALS.find(function(x){return x.name.toLowerCase()===low});
+  if(dItem)return dItem.price;
+  return 0;
+ }
+
+ var cartItems=[];
+ try{
+  var saved=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
+  if(Array.isArray(saved)){
+   cartItems=saved.map(function(x){
+    return {name:x.name,qty:Math.max(1,parseInt(x.qty||1,10)),price:typeof x.price==="number"?x.price:lookupPrice(x.name)};
+   });
+  }
+ }catch(_){}
+
+ var toastTimer=null;
+ function showToast(msg){
+  var t=$("#toast");
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show")},2000);
+ }
+
+ function syncBadges(){
+  var total=cartItems.reduce(function(s,it){return s+(it.qty||1)},0);
+  $$(".cart-count").forEach(function(el){
+   el.textContent=String(total);
+   el.setAttribute("data-n",String(total));
+  });
+ }
+
+ function getItemQty(name){
+  var found=cartItems.find(function(x){return x.name.toLowerCase()===String(name).toLowerCase()});
+  return found?found.qty:0;
+ }
+
+ var Cart={
+  items:function(){return cartItems},
+  save:function(){
+   try{localStorage.setItem(CART_KEY,JSON.stringify(cartItems))}catch(_){}
+   syncBadges();
+   syncProductPickerUI();
+   renderCart();
+  },
+  add:function(name,qty,customPrice){
+   var clean=String(name||"").trim();
+   var q=Math.max(1,parseInt(qty||1,10));
+   if(!clean)return;
+   var pr=typeof customPrice==="number"?customPrice:lookupPrice(clean);
+   var found=cartItems.find(function(x){return x.name.toLowerCase()===clean.toLowerCase()});
+   if(found){
+    found.qty+=q;
+    if(pr>0)found.price=pr;
+   }else{
+    cartItems.push({name:clean,qty:q,price:pr});
+   }
+   this.save();
+   showToast(clean+" added");
+  },
+  setQty:function(idx,qty){
+   if(!cartItems[idx])return;
+   if(qty<=0)cartItems.splice(idx,1);
+   else cartItems[idx].qty=qty;
+   this.save();
+  },
+  remove:function(idx){
+   if(!cartItems[idx])return;
+   cartItems.splice(idx,1);
+   this.save();
+  },
+  clear:function(){
+   cartItems=[];
+   this.save();
+  }
+ };
+
+ function jumpTopInstant(){
+  document.documentElement.scrollTop=0;
+  document.body.scrollTop=0;
+  window.scrollTo(0,0);
+ }
+
+ function switchViewFade(hideEl, showEl, onShown){
+  if(!hideEl || !showEl)return;
+  hideEl.classList.add("is-fading");
+  setTimeout(function(){
+   hideEl.hidden=true;
+   hideEl.classList.remove("is-fading");
+   showEl.classList.add("is-fading");
+   showEl.hidden=false;
+   jumpTopInstant();
+   void showEl.offsetWidth;
+   showEl.classList.remove("is-fading");
+   requestAnimationFrame(jumpTopInstant);
+   if(typeof onShown==="function")onShown();
+  },140);
+ }
+
+ function showOrderView(focusCustom){
+  var homeView=$("#homePageView");
+  var orderView=$("#orderPageView");
+  var hd=$("#hd");
+  if(hd)hd.classList.add("solid");
+  switchViewFade(homeView, orderView, function(){
+   if(focusCustom){
+    var inp=$("#customName");
+    if(inp)inp.focus({preventScroll:true});
+   }
+  });
+ }
+
+ function showHomeView(targetSelector){
+  var homeView=$("#homePageView");
+  var orderView=$("#orderPageView");
+  switchViewFade(orderView, homeView, function(){
+   if(targetSelector){
+    var el=$(targetSelector);
+    if(el)el.scrollIntoView({behavior:"auto"});
+   }else{
+    jumpTopInstant();
+   }
+  });
+ }
+
+ if($("#openOrderNav"))$("#openOrderNav").onclick=function(){showOrderView(false)};
+ if($("#openOrderHero"))$("#openOrderHero").onclick=function(){showOrderView(false)};
+ if($("#openOrderContact"))$("#openOrderContact").onclick=function(){showOrderView(false)};
+ if($("#idea"))$("#idea").onclick=function(){showOrderView(true)};
+ $$(".back-trigger").forEach(function(b){
+  b.onclick=function(){showHomeView("#creations")};
+ });
+ if($("#doneOrderBtn"))$("#doneOrderBtn").onclick=function(){showHomeView("#home")};
+
+ $$('[data-nav="home"]').forEach(function(a){
+  a.addEventListener("click",function(e){
+   var target=a.getAttribute("data-target")||"#home";
+   if($("#orderPageView")&&!$("#orderPageView").hidden){
+    e.preventDefault();
+    showHomeView(target);
+   }
+  });
+ });
+
+ var allProductsListEl=$("#allProductsList");
+ if(allProductsListEl){
+  allProductsListEl.innerHTML=P.map(function(item,idx){
+   var tagClass=item.c==="savoury"?"prod-price-tag hot":"prod-price-tag";
+   return '<div class="prod-row" data-pname="'+esc(item.n)+'">'+
+    '<label class="prod-check-label">'+
+     '<input type="checkbox" class="p-chk" data-idx="'+idx+'">'+
+     '<span class="prod-name">'+esc(item.n)+'</span>'+
+     '<span class="'+tagClass+'">'+esc(fmtPkr(item.price))+'</span>'+
+    '</label>'+
+    '<div class="prod-qty-box">'+
+     '<button type="button" class="p-dec" data-idx="'+idx+'" aria-label="Decrease '+esc(item.n)+'">&minus;</button>'+
+     '<span class="p-q" data-idx="'+idx+'">0</span>'+
+     '<button type="button" class="p-inc" data-idx="'+idx+'" aria-label="Increase '+esc(item.n)+'">+</button>'+
+    '</div>'+
+   '</div>';
+  }).join("");
+
+  allProductsListEl.addEventListener("change",function(e){
+   var chk=e.target.closest(".p-chk");
+   if(!chk)return;
+   var p=P[+chk.dataset.idx];
+   if(!p)return;
+   var idxInCart=cartItems.findIndex(function(x){return x.name.toLowerCase()===p.n.toLowerCase()});
+   if(chk.checked){
+    if(idxInCart===-1)Cart.add(p.n,1,p.price);
+   }else{
+    if(idxInCart!==-1)Cart.remove(idxInCart);
+   }
+  });
+
+  allProductsListEl.addEventListener("click",function(e){
+   var dec=e.target.closest(".p-dec");
+   var inc=e.target.closest(".p-inc");
+   var btn=dec||inc;
+   if(!btn)return;
+   var p=P[+btn.dataset.idx];
+   if(!p)return;
+   var idxInCart=cartItems.findIndex(function(x){return x.name.toLowerCase()===p.n.toLowerCase()});
+   if(inc){
+    if(idxInCart===-1)Cart.add(p.n,1,p.price);
+    else Cart.setQty(idxInCart,cartItems[idxInCart].qty+1);
+   }else if(dec && idxInCart!==-1){
+    Cart.setQty(idxInCart,cartItems[idxInCart].qty-1);
+   }
+  });
+ }
+
+ var dealsListEl=$("#dealsList");
+ if(dealsListEl){
+  dealsListEl.innerHTML=DEALS.map(function(d,idx){
+   return '<div class="deal-card">'+
+    '<div><div class="deal-top"><span>'+esc(d.name)+'</span><span class="deal-price">'+esc(fmtPkr(d.price))+'</span></div>'+
+    '<p class="deal-items">'+esc(d.itemsText)+'</p></div>'+
+    '<button type="button" class="btn deal-add-btn" data-didx="'+idx+'">+ Add '+esc(d.name)+'</button>'+
+   '</div>';
+  }).join("");
+
+  dealsListEl.addEventListener("click",function(e){
+   var btn=e.target.closest(".deal-add-btn");
+   if(!btn)return;
+   var d=DEALS[+btn.dataset.didx];
+   if(!d)return;
+   Cart.add(d.name,1,d.price);
+  });
+ }
+
+ function syncProductPickerUI(){
+  P.forEach(function(p,idx){
+   var q=getItemQty(p.n);
+   var chk=allProductsListEl&&allProductsListEl.querySelector('.p-chk[data-idx="'+idx+'"]');
+   var qSpan=allProductsListEl&&allProductsListEl.querySelector('.p-q[data-idx="'+idx+'"]');
+   if(chk)chk.checked=q>0;
+   if(qSpan)qSpan.textContent=String(q);
+  });
+ }
+
+ function cm(){if($("#modal"))$("#modal").classList.remove("open")}
+ function openProductModal(p,isPh){
+  var box=$(".box");
+  if(box)box.classList.toggle("noimg",!!isPh);
+  if($("#mi")){
+   $("#mi").style.display=isPh?"none":"";
+   if(!isPh){$("#mi").src=p.img;$("#mi").alt=p.n}
+  }
+  if($("#mt"))$("#mt").textContent=p.n+" — "+fmtPkr(p.price);
+  if($("#md"))$("#md").textContent=p.d;
+  if($("#mn"))$("#mn").textContent=p.note;
+  if($("#mw")){
+   $("#mw").textContent="Add Item ("+fmtPkr(p.price)+")";
+   $("#mw").onclick=function(){Cart.add(p.n,1,p.price);cm()};
+  }
+  if($("#modal"))$("#modal").classList.add("open");
+  if($("#close"))$("#close").focus();
+ }
+
+ function initShowcase(blockId,catName,autoSpeed){
+  var block=$(blockId);
+  if(!block)return null;
+  var items=P.filter(function(p){return p.c===catName});
+  var n=items.length;
+  if(!n)return null;
+
+  var showcase=block.querySelector(".showcase");
+  var scTrack=block.querySelector(".sc-track");
+  var scDots=block.querySelector(".sc-dots");
+  var scCaption=block.querySelector(".sc-caption");
+  var scBadge=block.querySelector(".sc-badge");
+  var scTitle=block.querySelector(".sc-title");
+  var scDesc=block.querySelector(".sc-desc");
+  var scDetails=block.querySelector(".sc-details");
+  var scOrder=block.querySelector(".sc-order");
+  var prevBtn=block.querySelector(".sc-prev");
+  var nextBtn=block.querySelector(".sc-next");
+
+  var targetPos=0,currentPos=0,lastCenter=-1;
+  var cardNodes=[],dotNodes=[];
+  var hovering=false,pauseUntil=0;
+  var isDragging=false,dragStartX=0,dragStartPos=0,wasDragged=false;
+
+  function getSpread(){return innerWidth<520?125:innerWidth<820?175:245}
+  function nearestOffset(idx,pos){
+   var d=((idx-pos)%n+n)%n;
+   if(d>n/2)d-=n;
+   return d;
+  }
+
+  function syncCaption(idx,animate){
+   var p=items[idx];
+   var isPh=cardNodes[idx]&&cardNodes[idx].dataset.ph==="1";
+   function apply(){
+    if(scBadge)scBadge.textContent=(p.c==="sweet"?"Sweet Treat":"Spicy & Savoury")+" · "+fmtPkr(p.price);
+    if(scTitle)scTitle.textContent=p.n;
+    if(scDesc)scDesc.textContent=p.d;
+    if(scDetails)scDetails.onclick=function(){openProductModal(p,isPh)};
+    if(scOrder){
+     scOrder.textContent="Add Item · "+fmtPkr(p.price);
+     scOrder.onclick=function(){Cart.add(p.n,1,p.price)};
+    }
+   }
+   if(animate&&scCaption){
+    scCaption.classList.add("switching");
+    setTimeout(function(){apply();scCaption.classList.remove("switching")},140);
+   }else{
+    apply();
+   }
+  }
+
+  function syncDots(idx){dotNodes.forEach(function(dot,i){dot.classList.toggle("active",i===idx)})}
+
+  function goToIndex(idx,animateCap){
+   var currMod=((Math.round(targetPos)%n)+n)%n;
+   var diff=idx-currMod;
+   if(diff>n/2)diff-=n;
+   if(diff<-n/2)diff+=n;
+   targetPos=Math.round(targetPos)+diff;
+   var nextMod=((idx%n)+n)%n;
+   syncDots(nextMod);
+   if(nextMod!==lastCenter){lastCenter=nextMod;syncCaption(nextMod,animateCap)}
+  }
+
+  function stepBy(delta){
+   var nextRound=Math.round(targetPos)+delta;
+   targetPos=nextRound;
+   var mod=((nextRound%n)+n)%n;
+   syncDots(mod);
+   if(mod!==lastCenter){lastCenter=mod;syncCaption(mod,true)}
+  }
+
+  items.forEach(function(p,idx){
+   var card=document.createElement("div");
+   card.className="sc-card";
+   card.setAttribute("role","button");
+   card.setAttribute("tabindex","0");
+   card.setAttribute("aria-label",p.n+" - "+fmtPkr(p.price));
+
+   var im=new Image();
+   im.alt=p.n;
+   im.loading="lazy";
+   im.draggable=false;
+   im.onerror=function(){
+    card.dataset.ph="1";
+    card.innerHTML='<div class="ph"><span class="script">'+esc(p.n)+'</span></div>';
+   };
+   im.src=p.img;
+   card.appendChild(im);
+
+   card.onclick=function(){
+    if(wasDragged){wasDragged=false;return}
+    pauseUntil=Date.now()+4200;
+    var mod=((Math.round(targetPos)%n)+n)%n;
+    if(idx===mod)openProductModal(p,card.dataset.ph==="1");
+    else goToIndex(idx,true);
+   };
+   card.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();card.click()}};
+   scTrack.appendChild(card);
+   cardNodes.push(card);
+
+   var dot=document.createElement("button");
+   dot.className="sc-dot";
+   dot.type="button";
+   dot.setAttribute("aria-label","Show "+p.n);
+   dot.onclick=function(){pauseUntil=Date.now()+4200;goToIndex(idx,true)};
+   scDots.appendChild(dot);
+   dotNodes.push(dot);
+  });
+
+  if(prevBtn)prevBtn.onclick=function(){pauseUntil=Date.now()+4200;stepBy(-1)};
+  if(nextBtn)nextBtn.onclick=function(){pauseUntil=Date.now()+4200;stepBy(1)};
+
+  showcase.addEventListener("pointerdown",function(e){
+   if(e.button!==undefined&&e.button!==0)return;
+   isDragging=true;dragStartX=e.clientX;dragStartPos=targetPos;wasDragged=false;
+   pauseUntil=Date.now()+4200;
+  });
+  showcase.addEventListener("pointermove",function(e){
+   if(!isDragging)return;
+   var dx=e.clientX-dragStartX;
+   if(Math.abs(dx)>8)wasDragged=true;
+   targetPos=dragStartPos-(dx/(getSpread()*1.05));
+   var mod=((Math.round(targetPos)%n)+n)%n;
+   syncDots(mod);
+   if(mod!==lastCenter){lastCenter=mod;syncCaption(mod,true)}
+  });
+  function finishDrag(){
+   if(!isDragging)return;
+   isDragging=false;
+   var snapped=Math.round(targetPos);
+   targetPos=snapped;
+   var mod=((snapped%n)+n)%n;
+   syncDots(mod);
+   if(mod!==lastCenter){lastCenter=mod;syncCaption(mod,true)}
+  }
+  showcase.addEventListener("pointerup",finishDrag);
+  showcase.addEventListener("pointercancel",finishDrag);
+  showcase.addEventListener("mouseleave",function(){hovering=false;finishDrag()});
+  showcase.addEventListener("mouseenter",function(){hovering=true});
+
+  var wheelTimer=null;
+  showcase.addEventListener("wheel",function(e){
+   var delta=(Math.abs(e.deltaX)>Math.abs(e.deltaY))?e.deltaX:(e.shiftKey?e.deltaY:0);
+   if(Math.abs(delta)>2){
+    e.preventDefault();
+    pauseUntil=Date.now()+4200;
+    targetPos+=delta/(getSpread()*1.15);
+    var mod=((Math.round(targetPos)%n)+n)%n;
+    syncDots(mod);
+    if(mod!==lastCenter){lastCenter=mod;syncCaption(mod,true)}
+    clearTimeout(wheelTimer);
+    wheelTimer=setTimeout(function(){
+     var snapped=Math.round(targetPos);
+     targetPos=snapped;
+     var sMod=((snapped%n)+n)%n;
+     syncDots(sMod);
+     if(sMod!==lastCenter){lastCenter=sMod;syncCaption(sMod,true)}
+    },120);
+   }
+  },{passive:false});
+
+  var lastTime=performance.now(),autoAccumulator=0;
+  function renderFrame(now){
+   var dt=Math.min(0.05,(now-lastTime)/1000);
+   lastTime=now;
+   var reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+   var modalOpen=$("#modal")&&$("#modal").classList.contains("open");
+   var homeHidden=$("#homePageView")&&$("#homePageView").hidden;
+
+   if(!reduced&&!isDragging&&!hovering&&!modalOpen&&!homeHidden&&now>pauseUntil){
+    autoAccumulator+=dt*(autoSpeed||0.35);
+    if(autoAccumulator>=1){
+     var whole=Math.floor(autoAccumulator);
+     autoAccumulator-=whole;
+     targetPos+=whole;
+     var mod=((Math.round(targetPos)%n)+n)%n;
+     syncDots(mod);
+     if(mod!==lastCenter){lastCenter=mod;syncCaption(mod,true)}
+    }
+   }else{
+    autoAccumulator=0;
+   }
+
+   var ease=reduced?1:(1-Math.exp(-10.5*dt));
+   currentPos+=(targetPos-currentPos)*ease;
+   var spread=getSpread();
+   var activeRound=((Math.round(currentPos)%n)+n)%n;
+
+   cardNodes.forEach(function(card,i){
+    var diff=nearestOffset(i,currentPos);
+    var abs=Math.abs(diff);
+    card.classList.toggle("is-center",i===activeRound&&abs<0.35);
+    if(abs>2.4){
+     card.style.opacity="0";
+     card.style.pointerEvents="none";
+     card.style.zIndex="0";
+     card.style.transform="translate3d("+(diff*spread*0.85).toFixed(1)+"px,16px,-320px) scale(0.62) rotateY("+(diff>0?-24:24)+"deg)";
+     return;
+    }
+    var centerFactor=Math.max(0,1-Math.min(1,abs));
+    var tx=diff*spread;
+    var tz=(centerFactor*280)-210;
+    var ty=(1-centerFactor)*16;
+    var sc=0.68+(centerFactor*0.36);
+    var ry=-diff*17;
+    var op=abs<=1?(1-(abs*0.24)):Math.max(0,0.76-((abs-1)*0.55));
+    card.style.opacity=op.toFixed(3);
+    card.style.pointerEvents=abs<1.35?"auto":"none";
+    card.style.zIndex=String(Math.round(20-(abs*6)));
+    card.style.transform="translate3d("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px,"+tz.toFixed(1)+"px) scale("+sc.toFixed(3)+") rotateY("+ry.toFixed(1)+"deg)";
+   });
+   requestAnimationFrame(renderFrame);
+  }
+
+  syncCaption(0,false);
+  syncDots(0);
+  lastCenter=0;
+  requestAnimationFrame(renderFrame);
+  return {resize:function(){currentPos=targetPos}};
+ }
+
+ var sweetShowcase=initShowcase("#sweetBlock","sweet",0.35);
+ var savouryShowcase=initShowcase("#savouryBlock","savoury",0.35);
+ addEventListener("resize",function(){
+  if(sweetShowcase)sweetShowcase.resize();
+  if(savouryShowcase)savouryShowcase.resize();
+ });
+
+ if($("#close"))$("#close").onclick=cm;
+ if($("#modal"))$("#modal").onclick=function(e){if(e.target===this)cm()};
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")cm()});
+
+ var w=["Sugar Cookies · PKR 650","Chocolate Dip Sauce · PKR 180","Cakes · PKR 2,500","Donuts · PKR 800","Brownies · PKR 900","Cupcakes · PKR 1,500","Sweet Rolls · PKR 850","BBQ Samosa · PKR 750","Spring Roll · PKR 750","Wontons · PKR 900","Chicken Cheese Balls · PKR 1,400","Chicken Bread · PKR 1,400","Chicken Kabab · PKR 1,100","Chili Oil · PKR 650"],h="";
+ for(var i=0;i<4;i++)w.forEach(function(x){h+="<span>"+x+"</span>"});
+ if($("#mq"))$("#mq").innerHTML=h;
+
+ if($("#burger"))$("#burger").onclick=function(){
+  var o=$("#menu").classList.toggle("open");
+  this.setAttribute("aria-expanded",String(o));
+ };
+ $$("#menu a").forEach(function(a){
+  a.addEventListener("click",function(){
+   if($("#menu"))$("#menu").classList.remove("open");
+   if($("#burger"))$("#burger").setAttribute("aria-expanded","false");
+  });
+ });
+
+ var hd=$("#hd");
+ function sc(){if(hd)hd.classList.toggle("solid",scrollY>30||($("#orderPageView")&&!$("#orderPageView").hidden))}
+ sc();
+ addEventListener("scroll",sc,{passive:true});
+
+ var st=$("#stage");
+ if(st&&matchMedia("(pointer:fine)").matches){
+  document.addEventListener("mousemove",function(e){
+   st.style.setProperty("--mx",(e.clientX/innerWidth-.5).toFixed(2));
+   st.style.setProperty("--my",(e.clientY/innerHeight-.5).toFixed(2));
+  });
+ }
+
+ var io=new IntersectionObserver(function(es){
+  es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}});
+ },{threshold:.12});
+ $$(".rv").forEach(function(e){io.observe(e)});
+
+ if($("#yr"))$("#yr").textContent=String(new Date().getFullYear());
+
+ var t=new Date();t.setDate(t.getDate()+1);
+ if($("#dd"))$("#dd").min=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+
+ var list=$("#cartList");
+ function renderCart(){
+  syncBadges();
+  var items=Cart.items();
+  if(!list)return;
+  if(!items.length){
+   list.innerHTML='<p class="help">No items selected yet. Check one or more items or deals above, or add an Other item.</p>';
+   return;
+  }
+  var subtotal=0;
+  var hasCustom=false;
+  var rows=items.map(function(it,i){
+   var u=typeof it.price==="number"&&it.price>0?it.price:lookupPrice(it.name);
+   if(u>0)subtotal+=u*(it.qty||1);
+   else hasCustom=true;
+   var pLabel=u>0?fmtPkr(u*(it.qty||1)):"Custom quote";
+   return '<div class="cart-row"><b>'+esc(it.name)+' <small style="opacity:.7">('+esc(pLabel)+')</small></b>'+
+    '<div class="qty"><button type="button" data-a="dec" data-i="'+i+'" aria-label="Less">&minus;</button><span>'+it.qty+'</span><button type="button" data-a="inc" data-i="'+i+'" aria-label="More">+</button></div>'+
+    '<button class="rm" type="button" data-a="rm" data-i="'+i+'">Remove</button></div>';
+  }).join("");
+
+  var totalBar='<div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;margin-top:6px;border-top:1.5px solid rgba(62,29,18,.16);font-weight:600">' +
+   '<span>Estimated Subtotal</span><span>'+fmtPkr(subtotal)+(hasCustom?" + custom":"")+'</span></div>';
+
+  list.innerHTML=rows+totalBar;
+ }
+
+ if(list){
+  list.addEventListener("click",function(e){
+   var b=e.target.closest("button[data-a]");if(!b)return;
+   var i=+b.dataset.i,it=Cart.items()[i];if(!it)return;
+   if(b.dataset.a==="inc")Cart.setQty(i,it.qty+1);
+   else if(b.dataset.a==="dec")Cart.setQty(i,it.qty-1);
+   else Cart.remove(i);
+  });
+ }
+
+ function addCustom(){
+  var inp=$("#customName");
+  if(!inp)return;
+  var v=inp.value.trim();
+  if(!v)return;
+  Cart.add("Other: "+v.slice(0,65),1,0);
+  inp.value="";
+ }
+ if($("#customAdd"))$("#customAdd").onclick=addCustom;
+ if($("#customName"))$("#customName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addCustom()}});
+
+ if($("#ph"))$("#ph").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")});
+
+ function clearErr(){
+  $$(".field-err").forEach(function(x){x.classList.remove("field-err")});
+  if($("#st"))$("#st").textContent="";
+ }
+ function err(el,msg){
+  clearErr();
+  var box=(el&&el.closest(".ig"))||el;
+  if(box){void box.offsetWidth;box.classList.add("field-err")}
+  if($("#st"))$("#st").textContent=msg;
+  if(el&&typeof el.focus==="function")el.focus({preventScroll:false});
+ }
+ ["n","ph","em","area","ad","karachi"].forEach(function(id){
+  var el=$("#"+id);
+  if(!el)return;
+  el.addEventListener("input",clearErr);
+  el.addEventListener("change",clearErr);
+ });
+
+ if($("#checkoutForm")){
+  $("#checkoutForm").onsubmit=function(e){
+   e.preventDefault();clearErr();
+   var items=Cart.items();
+   if(!items.length){if($("#st"))$("#st").textContent="Please select at least one product or deal, or add an Other item.";return}
+   var name=$("#n").value.trim(),
+    digits=$("#ph").value.replace(/\D/g,"").replace(/^0/,""),
+    user=$("#em").value.trim().toLowerCase().replace(/@gmail\.com$/,""),
+    area=$("#area").value.trim(),
+    addr=$("#ad").value.trim(),
+    dd=$("#dd").value,
+    custom=$("#cu").value.trim();
+   if(!name)return err($("#n"),"Please enter your name.");
+   if(!/^3\d{9}$/.test(digits))return err($("#ph"),"Please enter a valid Pakistani mobile number, like 03XXXXXXXXX.");
+   if(!/^[a-z0-9.]{6,30}$/.test(user))return err($("#em"),"Please enter a valid Gmail username (6 to 30 letters, numbers or dots).");
+   if(area.length<3)return err($("#area"),"Please enter your area in Karachi (for example Clifton or Gulshan).");
+   if(addr.length<10||addr.split(/\s+/).length<3)return err($("#ad"),"Please enter your complete address (house/flat no., street/block).");
+   if(dd&&$("#dd").min&&dd<$("#dd").min)return err($("#dd"),"Please choose a delivery date at least 1 day from today.");
+   if(!$("#karachi").checked)return err($("#karachi"),"We deliver in Karachi only. Please confirm your address is in Karachi.");
+
+   var subtotal=items.reduce(function(s,i){
+    var u=typeof i.price==="number"&&i.price>0?i.price:lookupPrice(i.name);
+    return s+u*(i.qty||1);
+   },0);
+   var summary=items.map(function(i){return i.name+" x"+i.qty}).join(", ")+" ("+fmtPkr(subtotal)+")";
+   var total=items.reduce(function(s,i){return s+i.qty},0);
+   var oid="CR-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).toUpperCase().slice(2,5);
+   var d={orderId:oid,name:name,phone:"+92"+digits,email:user+"@gmail.com",product:summary,quantity:total,estimatedTotalPkr:subtotal,items:items,
+    customization:custom,address:area+", "+addr+", Karachi",city:"Karachi",deliveryDate:dd||"Not specified"};
+
+   var btn=$("#placeBtn");btn.disabled=true;btn.textContent="Sending...";
+   function fail(){btn.disabled=false;btn.textContent="Confirm My Order";if($("#st"))$("#st").textContent="Order could not be sent right now. Please check your internet and try again."}
+
+   fetch(ORDER_WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})
+    .then(function(r){
+     if(!r.ok)throw 0;
+     Cart.clear();
+     if($("#oid"))$("#oid").textContent="Order "+oid;
+     if($("#sumTxt"))$("#sumTxt").textContent=summary;
+     $("#mainCol").querySelectorAll(".co-card").forEach(function(c){c.hidden=true});
+     if($("#success"))$("#success").hidden=false;
+     jumpTopInstant();
+    }).catch(fail);
+  };
+ }
+
+ syncBadges();
+ syncProductPickerUI();
+ renderCart();
+})();
+</script>
+</body>
+</html>

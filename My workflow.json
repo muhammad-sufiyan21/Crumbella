@@ -1,0 +1,299 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "crumbella-order",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -48,
+        -272
+      ],
+      "id": "b4c701d2-0f58-4b48-98a5-6e66d091fbc5",
+      "name": "Webhook",
+      "webhookId": "9eba9eb5-5bf9-41c7-862e-c3f46a0fc3b1"
+    },
+    {
+      "parameters": {
+        "sendTo": "=khatijadj7@gmail.com",
+        "subject": "=Congratulations! New Order on Crumbella - {{ $json.body.product }} ({{ $json.body.name }})",
+        "emailType": "text",
+        "message": "=Congratulations! You have received a new order on Crumbella.\n\nCustomer Name: {{ $json.body.name }}\nWhatsApp Number: {{ $json.body.phone }}\nEmail: {{ $json.body.email }}\nProduct: {{ $json.body.product }}\nQuantity: {{ $json.body.quantity }}\nCustomization: {{ $json.body.customization }}\nDelivery Address: {{ $json.body.address }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        0
+      ],
+      "id": "be336678-3b35-4497-a539-9b96fbe94d28",
+      "name": "Send a message",
+      "webhookId": "828c9e2a-96fc-4093-8387-fa56c4c736d5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5TQ4Y4d5mVlDtJTM",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.email }}",
+        "subject": "Order Confirmation - Crumbella",
+        "emailType": "text",
+        "message": "=Hi {{ $json.body.name }},\n\nThank you for your order with Crumbella! We have received your order details:\n\nProduct: {{ $json.body.product }}\nQuantity: {{ $json.body.quantity }}\nCustomization: {{ $json.body.customization }}\nDelivery Address: {{ $json.body.address }}\nWhatsApp Number: {{ $json.body.phone }}\nEmail: {{ $json.body.email }}\n\nOur team will reach out to you shortly on WhatsApp or Email to confirm your order.\n\nFollow us on social media for updates and new treats:\nFacebook: https://www.facebook.com/share/1KT4aJKhJt/\nInstagram: https://www.instagram.com/dj_crumbella?utm_source=qr&jplx=ajF2OXk4OXMxMm02\nYouTube: https://www.youtube.com/@DJ_stirsup\n\nBest regards,\nCrumbella",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        -272
+      ],
+      "id": "e812d420-446f-49dc-8aa1-25f949d69d4a",
+      "name": "Send a message1",
+      "webhookId": "d449e452-2c34-4199-82ec-4a4a84c44b23",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5TQ4Y4d5mVlDtJTM",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1oKCR0n6HxdCgLIYgnNu3fTOM6PxxQi4kICmTllvTFWQ",
+          "mode": "list",
+          "cachedResultName": "Crumbella Orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKCR0n6HxdCgLIYgnNu3fTOM6PxxQi4kICmTllvTFWQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKCR0n6HxdCgLIYgnNu3fTOM6PxxQi4kICmTllvTFWQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $now }}",
+            "Name": "={{ $json.body.name }}",
+            "Phone": "={{ $json.body.phone }}",
+            "Email": "={{ $json.body.email }}",
+            "Quantity": "={{ $json.body.quantity }}",
+            "Product": "={{ $json.body.product }}",
+            "Customization": "={{ $json.body.customization }}",
+            "Address": "={{ $json.body.address }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Customization",
+              "displayName": "Customization",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        -272
+      ],
+      "id": "4cfa4edd-15b3-4104-bd3f-06f26fba2a0a",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AEQNkSN2WPVhDGiA",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "crumbella.app.n8n.cloud",
+            "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+            "content-length": "197",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "accept-language": "en-US,en;q=0.9",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "110.38.240.209",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "PK",
+            "cf-ray": "a65c5c3c4c629e24-KHI",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "origin": "http://127.0.0.1:5500",
+            "priority": "u=1, i",
+            "referer": "http://127.0.0.1:5500/",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"macOS\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "cross-site",
+            "x-forwarded-for": "110.38.240.209, 104.22.122.137",
+            "x-forwarded-host": "crumbella.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-85-64c686fc96-tkqgw",
+            "x-is-trusted": "yes",
+            "x-real-ip": "110.38.240.209"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "name": "Sufiyan",
+            "phone": "+923242549719",
+            "email": "ahmedkarachi975@gmail.com",
+            "product": "Cupcakes",
+            "quantity": 5,
+            "customization": "",
+            "address": "azambasti, street number 15 house number 1065,karachi"
+          },
+          "webhookUrl": "https://crumbella.app.n8n.cloud/webhook-test/crumbella-order",
+          "executionMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c1a4ef80-f431-40a2-ae45-3f5b6227b388",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4aeffddb051a063658a9fa6b57ba9cb579d8533b31f727ea64337723e2ff2311"
+  },
+  "nodeGroups": [],
+  "id": "peLHSsi07vaVCkUZ",
+  "tags": []
+}
